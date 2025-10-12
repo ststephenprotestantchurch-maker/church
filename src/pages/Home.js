@@ -174,28 +174,28 @@ const Home = ({isVisible}) => {
       {/* SEO Meta Tags */}
      <Helmet>
   {/* Primary Meta Tags */}
-  <title>St.Stephen's Protestant Church - Official Website</title>
-  <meta name="title" content="St.Stephen's Protestant Church - Official Website" />
+  <title>St.Stephen's Protestant Church | Official Website</title>
+  <meta name="title" content="St.Stephen's Protestant Church | Official Website" />
   <meta
     name="description"
     content="Come and worship with us as we preach the gospel."
   />
   <meta name="keywords" content="church, gospel, thanksgiving, prayer, worship, Sunday service" />
-  <link rel="canonical" href="https://ststephensprotestantchurch.vercel.app/" />
+  <link rel="canonical" href="https://st-stephensprotestantchurch.vercel.app/" />
 
   {/* Open Graph / Facebook */}
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ststephensprotestantchurch.vercel.app/" />
-  <meta property="og:title" content="St.Stephen's Protestant Church - Official Website" />
+  <meta property="og:url" content="https://st-stephensprotestantchurch.vercel.app/" />
+  <meta property="og:title" content="St.Stephen's Protestant Church | Official Website" />
   <meta property="og:description" content="Come and worship with us as we preach the gospel." />
-  <meta property="og:image" content="https://ststephensprotestantchurch.vercel.app/assets/img/chuch1.jpg" />
+  <meta property="og:image" content="https://st-stephensprotestantchurch.vercel.app/assets/img/chuch1.jpg" />
 
   {/* Twitter */}
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://ststephensprotestantchurch.vercel.app/" />
-  <meta property="twitter:title" content="St.Stephen's Protestant Church - Official Website" />
+  <meta property="twitter:url" content="https://st-stephensprotestantchurch.vercel.app/" />
+  <meta property="twitter:title" content="St.Stephen's Protestant Church | Official Website" />
   <meta property="twitter:description" content="Come and worship with us as we preach the gospel." />
-  <meta property="twitter:image" content="https://ststephensprotestantchurch.vercel.app/assets/img/chuch1.jpg" />
+  <meta property="twitter:image" content="https://st-stephensprotestantchurch.vercel.app/assets/img/chuch1.jpg" />
 </Helmet>
 
       <motion.main 

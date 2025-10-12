@@ -88,7 +88,7 @@ const Ministry = () => {
     <div className="w-full font-Fira">
       {/* SEO Metadata */}
       <Helmet>
-        <title>Ministry | St Stephen&apos;s</title>
+        <title>Ministry | St Stephen&apos;s Protestant Church</title>
         <meta
           name="description"
           content="Learn about the ministries at St Stephen's church including Women, Children, Ushers, Boys Brigade, and Men Fellowship."

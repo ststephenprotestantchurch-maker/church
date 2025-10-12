@@ -107,8 +107,8 @@ const Boys = () => {
         <meta property="og:description" content="Discover the Boys Brigade gallery at St. Stephen's Church. See how our youth engage in faith, discipline, and community service." />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={boybigrade} />
-        <meta property="og:url" content="https://ststephensprotestantchurch.vercel.app/boys-brigade" />
-        <link rel="canonical" href="https://ststephensprotestantchurch.vercel.app/boys-brigade" />
+        <meta property="og:url" content="https://st-stephensprotestantchurch.vercel.app/boys-brigade" />
+        <link rel="canonical" href="https://st-stephensprotestantchurch.vercel.app/boys-brigade" />
 
         {/* ✅ Schema.org Structured Data */}
         <script type="application/ld+json">
@@ -116,8 +116,8 @@ const Boys = () => {
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": "St. Stephen's Protestant Church",
-            "url": "https://ststephensprotestantchurch.vercel.app/",
-            "logo": "https://ststephensprotestantchurch.vercel.app/logo.png",
+            "url": "https://st-stephensprotestantchurch.vercel.app/",
+            "logo": "https://st-stephensprotestantchurch.vercel.app/logo.png",
             "department": {
               "@type": "Organization",
               "name": "Boys Brigade Ministry",

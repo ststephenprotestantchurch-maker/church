@@ -105,7 +105,7 @@ const About = () => {
         />
         <meta property="og:image" content={image1} />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://yourwebsite.com/about" />
+        <link rel="canonical" href="https://st-stephensprotestantchurch.vercel.app/about" />
       </Helmet>
 
       {/* Hero Section */}

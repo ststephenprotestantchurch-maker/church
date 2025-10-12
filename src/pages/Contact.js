@@ -45,7 +45,7 @@ const Contact = () => {
         />
         <link
           rel="canonical"
-          href="https://www.ststephenprotestantchurch.com/contact"
+          href="https://st-stephensprotestantchurch.vercel.app/contact"
         />
 
         {/* Open Graph / Facebook */}
@@ -57,7 +57,7 @@ const Contact = () => {
         <meta property="og:type" content="website" />
         <meta
           property="og:url"
-          content="https://www.ststephenprotestantchurch.com/contact"
+          content="https://st-stephensprotestantchurch.vercel.app/contact"
         />
         <meta property="og:image" content={image1} />
 
@@ -88,7 +88,7 @@ const Contact = () => {
             },
             telephone: "+2347032239746",
             email: "st.stephenprotestantchurch@gmail.com",
-            url: "https://www.ststephenprotestantchurch.com/contact",
+            url: "https://st-stephensprotestantchurch.vercel.app/contact",
           })}
         </script>
       </Helmet>

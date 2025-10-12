@@ -80,8 +80,8 @@ const Retreats = () => {
         <meta property="og:description" content="Discover our Church Workers Retreat designed to equip and inspire workers for service at St. Stephen's Church." />
         <meta property="og:type" content="event" />
         <meta property="og:image" content={retreat} />
-        <meta property="og:url" content="https://ststephensprotestantchurch.vercel.app/retreats" />
-        <link rel="canonical" href="https://ststephensprotestantchurch.vercel.app/retreats" />
+        <meta property="og:url" content="https://st-stephensprotestantchurch.vercel.app/retreats" />
+        <link rel="canonical" href="https://st-stephensprotestantchurch.vercel.app/retreats" />
 
         {/* ✅ Schema.org Structured Data for Event */}
         <script type="application/ld+json">
@@ -103,7 +103,7 @@ const Retreats = () => {
             "organizer": {
               "@type": "Organization",
               "name": "St. Stephen's Protestant Church",
-              "url": "https://ststephensprotestantchurch.vercel.app"
+              "url": "https://st-stephensprotestantchurch.vercel.app/"
             }
           })}
         </script>
