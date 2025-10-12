@@ -82,8 +82,8 @@ const Services = () => {
         <meta property="og:description" content="Learn about our special events, online services, and ways to get involved with St. Stephen's Church." />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={church4} />
-        <meta property="og:url" content="https://ststephensprotestantchurch.vercel.app/services" />
-        <link rel="canonical" href="https://ststephensprotestantchurch.vercel.app/services" />
+        <meta property="og:url" content="https://st-stephensprotestantchurch.vercel.app/services" />
+        <link rel="canonical" href="https://st-stephensprotestantchurch.vercel.app/services" />
 
         {/* ✅ Schema.org Structured Data */}
         <script type="application/ld+json">
@@ -91,8 +91,8 @@ const Services = () => {
             "@context": "https://schema.org",
             "@type": "Church",
             "name": "St. Stephen's Protestant Church",
-            "url": "https://ststephensprotestantchurch.vercel.app/services",
-            "logo": "https://ststephensprotestantchurch.vercel.app/logo.png",
+            "url": "https://st-stephensprotestantchurch.vercel.app/services",
+            "logo": "https://st-stephensprotestantchurch.vercel.app/logo.png",
             "description": "Providing church support, special events, and online services for the community.",
             "event": events.map(event => ({
               "@type": "Event",
