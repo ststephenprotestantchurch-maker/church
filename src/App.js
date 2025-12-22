@@ -12,6 +12,8 @@ import Ministry from './pages/Ministry';
 import Boys from './pages/Boys';
 import Retreats from './pages/Retreat';
 import { HelmetProvider } from 'react-helmet-async';
+import Snowflake from 'react-snowfall/lib/Snowflake';
+import Snowfall from 'react-snowfall';
 // Loader Component
 const Loader = () => {
   return (
@@ -26,6 +28,10 @@ const Loader = () => {
   </div>
   );
 };
+
+
+/*<Snowflake />*/
+
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -43,6 +49,17 @@ function App() {
   return (
  <HelmetProvider>
    <Router>
+    <Snowfall
+        snowflakeCount={150}
+        color="white"
+        style={{
+          position: "fixed",
+          width: "100vw",
+          height: "100vh",
+          zIndex: 9999,
+          pointerEvents: "none",
+        }}
+      />
   <motion.div
     ref={ref}
     initial={{opacity:0}}

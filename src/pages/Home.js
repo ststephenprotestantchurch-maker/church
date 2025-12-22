@@ -788,15 +788,15 @@ const Home = ({isVisible}) => {
         Upcoming Event
       </motion.p>
       <motion.h2 className="text-3xl font-bold text-gray-800">
-       DC-P National  {''}
-        <span className="text-[#ec3237]">Youth Fellowship Conference</span>
+       Christmas {''}
+        <span className="text-[#ec3237]">Service</span>
       </motion.h2>
 
       <motion.div className="flex items-center justify-center lg:justify-start space-x-3">
         <div className="h-8 w-8 flex items-center justify-center rounded-full bg-[#faacaf]">
           <FontAwesomeIcon icon={faCalendar} className="text-[#ec3237]" />
         </div>
-        <p className="text-gray-700">Aug 14, 2025 - Aug 18, 2025</p>
+        <p className="text-gray-700">December 25, 2025</p>
       </motion.div>
 
       <motion.div className="flex items-center justify-center lg:justify-start space-x-3">
