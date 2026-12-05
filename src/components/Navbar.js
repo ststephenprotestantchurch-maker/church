@@ -1,89 +1,194 @@
-import React, { useState, useEffect } from 'react';
-import image6 from '../assets/img/WhatsApp_Image_2024-10-20_at_09.03.19_6578ea68-removebg-preview (1).png'
-import logo from '../assets/img/nafrc-removebg-preview.png'
+import React, { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import crest from '../assets/img/WhatsApp_Image_2024-10-20_at_09.03.19_6578ea68-removebg-preview (1).png';
+import nafrc from '../assets/img/nafrc-removebg-preview.png';
+import { ease } from './motion';
+
+export const navLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/about-us', label: 'About' },
+  { to: '/ministry', label: 'Ministries' },
+  { to: '/services', label: 'Events' },
+  { to: '/contact-us', label: 'Contact' },
+];
+
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [logoIndex, setLogoIndex] = useState(0);
+  const { pathname } = useLocation();
+  const logos = [crest, nafrc];
 
-    const logo1 = image6
-    const logo2 = logo
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    const [currentLogo , setCurrentLogo] = useState(logo1)
+  useEffect(() => {
+    const id = setInterval(() => setLogoIndex((i) => (i + 1) % 2), 5000);
+    return () => clearInterval(id);
+  }, []);
 
-    useEffect(()=>{
+  useEffect(() => setOpen(false), [pathname]);
 
-        const interval = setInterval(()=>{
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
 
-            setCurrentLogo((prevLogo)=> prevLogo === logo2 ? logo1 : logo2)
-        },1000)
+  const solid = scrolled || open;
 
-        return () => clearInterval(interval)
-    },[])
-    const toggleOpen = () => {
-        setIsOpen(!isOpen);
-    };
+  return (
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.9, ease, delay: 0.2 }}
+      className="fixed inset-x-0 top-0 z-50"
+    >
+      <div
+        className={`transition-all duration-500 ${
+          solid ? 'bg-cream/85 py-2 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.35)] backdrop-blur-xl' : 'bg-transparent py-5'
+        }`}
+      >
+        <nav className="container-x flex items-center justify-between">
+          <NavLink to="/" className="group flex items-center gap-3" aria-label="Home">
+            <div className="relative h-12 w-12">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={logoIndex}
+                  src={logos[logoIndex]}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-contain"
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.2 }}
+                  transition={{ duration: 0.8, ease }}
+                />
+              </AnimatePresence>
+            </div>
+            <div className={`leading-tight transition-colors ${solid ? 'text-ink' : 'text-white'}`}>
+              <p className="font-display text-lg font-bold sm:text-xl">St. Stephen's</p>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.25em] opacity-70">Protestant Church</p>
+            </div>
+          </NavLink>
 
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
-        };
+          {/* desktop links */}
+          <ul className="hidden items-center gap-1 md:flex">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) =>
+                    `relative block px-4 py-2 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? solid
+                          ? 'text-white'
+                          : 'text-ink'
+                        : solid
+                        ? 'text-ink/70 hover:text-crimson'
+                        : 'text-white/85 hover:text-white'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className={`absolute inset-0 -z-0 rounded-full ${solid ? 'bg-crimson' : 'bg-white'}`}
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                      <span className="relative z-10">{link.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+          <NavLink to="/contact-us" className="btn btn-primary hidden !px-5 !py-2.5 lg:inline-flex">
+            Plan a Visit
+          </NavLink>
 
-    return (
-        <div className="font-Fira">
-            <header className={`w-screen fixed top-0 z-20 transition-all duration-300 ${isScrolled ? 'bg-white shadow-lg' : 'bg-transparent'}`}>
-                <nav className="max-w-7xl mx-auto px-4 md:px-1 py-2 flex gap-[6.19%] items-center">
-                    <div className="flex flex-shrink-0 w-[11.48vw] mr-[19.10vw] pl-3">
-                        <img src={currentLogo} alt="logo" className="h-10 md:h-16 transition-all  duration-500 ease-in-out transform scale-110 opacity-100"/>
-                        <p className='hidden md:block md:text-sm text-[#ec3237] font-bold'>ST.STEPHEN'S PROTESTANT CHURCH</p>
-                        <p className=' md:hidden  text-[8px] text-[#ec3237] font-bold'>ST.STEPHEN'S PROTESTANT CHURCH</p>
-                    </div>
-                    <div className={`hidden lg:flex md:flex xl:flex gap-8 justify-end float-end relative md:right-16 lg:left-28 xl:left-28 ${isScrolled ? 'text-gray-400' : 'text-white'}`}>
-                        <a href="/" className={`hover:text-[#ec3237] transition-colors text-base text-center font-bold not-italic ${isScrolled ? 'text-gray-400' : 'text-white'}`}>
-                            Home
-                        </a>
-                        <a href="/about-us" className={`hover:text-[#ec3237] transition-colors text-base text-center font-bold not-italic ${isScrolled ? 'text-gray-400' : 'text-white'}`}>
-                            About Us
-                        </a>
-                        <a href="/services" className={`hover:text-[#ec3237] transition-colors text-base text-center font-bold not-italic ${isScrolled ? 'text-gray-400' : 'text-white'}`}>
-                            Services
-                        </a>
-                        <a href="/contact-us" className={`hover:text-[#ec3237] transition-colors text-base text-center font-bold not-italic ${isScrolled ? 'text-gray-400' : 'text-white'}`}>
-                            Contact Us
-                        </a>
-                    </div>
+          {/* hamburger */}
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="relative z-50 flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className={`block h-0.5 w-6 rounded ${solid ? 'bg-ink' : 'bg-white'}`}
+                animate={
+                  open
+                    ? i === 0
+                      ? { rotate: 45, y: 8 }
+                      : i === 1
+                      ? { opacity: 0, x: 10 }
+                      : { rotate: -45, y: -8 }
+                    : { rotate: 0, y: 0, opacity: 1, x: 0 }
+                }
+                transition={{ duration: 0.3 }}
+              />
+            ))}
+          </button>
+        </nav>
+      </div>
 
-                    {/* Hamburger Icon for small screens */}
-                    <div className="md:hidden xl:hidden lg:hidden fixed right-6">
-                        <button onClick={toggleOpen} className="focus:outline-none right-0">
-                            <svg className="w-6 h-6" fill="none" stroke={isScrolled ? "black" : "white"} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </nav>
-
-                {/* Dropdown menu for small screens */}
-                {isOpen && (
-                    <div className="fixed inset-y-0 left-0 w-64 bg-white shadow-md transform transition-transform duration-300 ease-in-out md:hidden lg:hidden xl:hidden">
-        <div className="px-4 py-2">
-            <a href="/" className="block py-2 text-black hover:text-[#ec3237]">Home</a>
-            <a href="/about-us" className="block py-2 text-black hover:text-[#ec3237]">About Us</a>
-            <a href="/services" className="block py-2 text-black hover:text-[#ec3237]">Services</a>
-            <a href="/contact-us" className="block py-2 text-black hover:text-[#ec3237]">Contact Us</a>
-        </div>
-    </div>
-                )}
-            </header>
-        </div>
-    );
+      {/* mobile menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-ink px-8 md:hidden"
+            initial={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 40px) 40px)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
+            transition={{ duration: 0.7, ease }}
+          >
+            <motion.ul
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } } }}
+              className="space-y-2"
+            >
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.to}
+                  variants={{ hidden: { opacity: 0, x: -40 }, show: { opacity: 1, x: 0, transition: { ease } } }}
+                >
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    className={({ isActive }) =>
+                      `flex items-baseline gap-4 font-display text-5xl font-semibold ${isActive ? 'text-crimson' : 'text-cream'}`
+                    }
+                  >
+                    <span className="font-sans text-xs text-gold">0{i + 1}</span>
+                    {link.label}
+                  </NavLink>
+                </motion.li>
+              ))}
+            </motion.ul>
+            <motion.p
+              className="mt-12 text-sm text-cream/60"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { delay: 0.7 } }}
+            >
+              Sunday Worship · 8:00 & 9:00 AM
+              <br />
+              NAFRC, Oshodi, Lagos
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
 };
 
 export default Navbar;

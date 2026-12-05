@@ -1,196 +1,144 @@
-import React, { useState } from 'react';
-import { Helmet } from 'react-helmet';
-import { Button } from '@mui/material';
-import { motion } from 'framer-motion';
-import Paper from '@mui/material/Paper';
-import image1 from '../assets/img/altar2.jpg';
-import { Lightbulb, Star, ChatRounded } from '@mui/icons-material';
-import Rating from '@mui/material/Rating';
-import StarIcon from '@mui/icons-material/Star';
-import Box from '@mui/material/Box';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPerson, faPeopleGroup} from '@fortawesome/free-solid-svg-icons';
-import pastor1 from '../assets/img/ekuma1.jpg'
-import pastor2 from '../assets/img/otowo.jpg'
-import pastor3 from '../assets/img/venis.jpg'
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { NavLink } from 'react-router-dom';
-import church1 from '../assets/img/chuch1.jpg';
-import church2 from '../assets/img/church2.jpg';
-import img4 from '../assets/img/ekuma.jpg'
-import CenteredTabs from '../components/tabs';
-import women from '../assets/img/womens.jpg'
-import children from '../assets/img/childrens.jpg'
-import ushers from '../assets/img/ushers.jpg'
-import boybigrade from '../assets/img/boysgibrade.jpg'
-import men from '../assets/img/menfellowship.jpg'
-import boybigrade1 from '../assets/img/boysgibrade2.jpg'
-import boybigrade2 from '../assets/img/boysgibrade3.jpg'
-import boybigrade3 from '../assets/img/boysgibrade4.jpg'
-import boybigrade4 from '../assets/img/boysgibrade5.jpg'
-import boybigrade5 from '../assets/img/boysgibrade6.jpg'
-import boybigrade6 from '../assets/img/boysgibrade7.jpg'
-import boybigrade7 from '../assets/img/boysgibrade8.jpg'
-import boybigrade8 from '../assets/img/boysgibrade10.jpg'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import heroImg from '../assets/img/choir.JPG';
+import women from '../assets/img/womens.jpg';
+import children from '../assets/img/childrens.jpg';
+import ushers from '../assets/img/ushers.jpg';
+import boys from '../assets/img/boysgibrade.jpg';
+import men from '../assets/img/menfellowship.jpg';
+import choir from '../assets/img/choirs.jpg';
+import youth from '../assets/img/youthf.jpg';
+import retreat from '../assets/img/retreat.jpg';
+import PageHero from '../components/PageHero';
+import { CurtainImage, Reveal, SplitText } from '../components/motion';
 
+const ministries = [
+  {
+    title: "Women's Guild",
+    text: 'Women growing together in prayer, the Word and service to families and the wider church.',
+    image: women,
+  },
+  {
+    title: "Children's Ministry",
+    text: 'Fun, faith-filled worship and Bible teaching that plants seeds of faith early.',
+    image: children,
+  },
+  {
+    title: 'Youth Fellowship',
+    text: 'Engaging young people in faith, fellowship, and growth.',
+    image: youth,
+  },
+  {
+    title: 'Choir',
+    text: 'Leading the congregation into God’s presence through music and praise.',
+    image: choir,
+  },
+  {
+    title: 'Ushers',
+    text: 'The first smile at the door, serving every worshipper with order and warmth.',
+    image: ushers,
+  },
+  {
+    title: "Men's Fellowship",
+    text: 'Men encouraging one another to lead their homes and serve with integrity.',
+    image: men,
+  },
+  {
+    title: 'Boys Brigade',
+    text: 'Discipline, leadership and Christian values for boys and young men.',
+    image: boys,
+    link: '/boys',
+    cta: 'View gallery',
+  },
+];
 
-const Ministry = () => {
- // const [activeText, setActiveText] = useState(null);
+const Ministry = () => (
+  <div>
+    <Helmet>
+      <title>Ministries | St. Stephen's Protestant Church</title>
+      <meta
+        name="description"
+        content="Ministries at St. Stephen's church including Women, Children, Youth, Choir, Ushers, Boys Brigade, and Men's Fellowship."
+      />
+    </Helmet>
 
-  const ministries = [
-    {
-      id: 1,
-      image: women,
-      title: 'Women group',
-      link:null
-      
-    },
-    {
-      id: 2,
-      image: children,
-      title:'children group',
-      link:null
-      
-    
-    },
+    <PageHero
+      image={heroImg}
+      eyebrow="Get involved"
+      title="Find your place to serve."
+      crumb="Ministries"
+      subtitle="Every member has a gift. Discover a ministry where you can grow, belong and make a difference."
+    />
 
-    {
-        id:3,
-        image: ushers,
-        title :'Ushers group',
-        link:null
-    },
-
-    {
-        id:4,
-        image: boybigrade,
-        title :"boybigrade",
-        link:'/boys'
-    },
-    {
-      id:5,
-      image: men,
-      title :"Men Fellowship",
-      link:null
-  }
-  ];
-
-  
- /* const pastors = [
-    { title: "FG (REV) EE EKUMA", image: pastor1 },
-    { title: "PD OTOWO", image: pastor2 },
-    { title: "V ENIS", image: pastor3 },
-  ]*/
-  /*const handleTextToggle = (id) => {
-    setActiveText(activeText === id ? null : id);
-  };*/
-
-  return (
-    <div className="w-full font-Fira">
-      {/* SEO Metadata */}
-      <Helmet>
-        <title>Ministry | St Stephen&apos;s Protestant Church</title>
-        <meta
-          name="description"
-          content="Learn about the ministries at St Stephen's church including Women, Children, Ushers, Boys Brigade, and Men Fellowship."
-        />
-        <meta
-          name="keywords"
-          content="Ministry, church, groups, St Stephen's, Women Group, Children Group, Ushers, Boys Brigade, Men Fellowship"
-        />
-      </Helmet>
-
-      {/* Hero Section */}
-      <section className="relative w-full bg-black text-white text-center font-Fira">
-  <img
-    src={image1}
-    alt="Hero section showcasing st.stephen church"
-    className="w-full h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[30rem] object-cover"
-  />
-  <p className="absolute inset-0 flex items-center justify-center text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold">
-   Ministry
-  </p>
-</section>
-
-
-<section className=' p-5'>
-<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8 mt-16">
-        {ministries.map((ministrie, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 2, delay: index * 0.2, ease: "easeOut"}}
-            className=' ease-in-out duration-75'
-           
-          >
-       {ministrie.link ? (
-    
-         <NavLink to={ministrie.link}>
-         <Paper
-              className="relative  overflow-hidden shadow-lg rounded-br-[100px]"
-              sx={{
-                backgroundColor: "#fff",
-                height: "auto",
-                minHeight: "500px",
-                boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.15)",
-              }}
-            >
-              <img
-                src={ministrie.image}
-                alt={ministrie.title}
-                className="absolute inset-0 w-full h-full object-cover bg-black opacity-95  brightness-70 rounded-br-[100px] "
-              />
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="relative z-10 p-6 text-start "
-              >
-                <p className="text-lg md:text-xl  text-black  font-bold">
-                  {ministrie.title}
-                </p>
-              </motion.div>
-            </Paper>
-         </NavLink>
-    
-       ):(
-        <>
-        <Paper
-              className="relative  overflow-hidden shadow-lg rounded-br-[100px]"
-              sx={{
-                backgroundColor: "#fff",
-                height: "auto",
-                minHeight: "500px",
-                boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.15)",
-              }}
-            >
-              <img
-                src={ministrie.image}
-                alt={ministrie.title}
-                className="absolute inset-0 w-full h-full object-cover bg-black opacity-95  brightness-70 rounded-br-[100px] "
-              />
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="relative z-10 p-6 text-start "
-              >
-                <p className="text-lg md:text-xl  text-black  font-bold">
-                  {ministrie.title}
-                </p>
-              </motion.div>
-            </Paper>
-        </>
-       )}
-           
-          </motion.div>
-        ))}
+    <section className="py-28 sm:py-36">
+      <div className="container-x space-y-28 sm:space-y-36">
+        {ministries.map((m, i) => {
+          const flip = i % 2 === 1;
+          return (
+            <article key={m.title} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+                <CurtainImage
+                  src={m.image}
+                  alt={m.title}
+                  color={flip ? 'bg-gold' : 'bg-crimson'}
+                  className={`aspect-[16/11] ${flip ? 'rounded-[2rem] rounded-tl-[8rem]' : 'rounded-[2rem] rounded-br-[8rem]'}`}
+                />
+              </div>
+              <div className="lg:col-span-5">
+                <Reveal>
+                  <p className="font-display text-8xl leading-none text-crimson/20">{String(i + 1).padStart(2, '0')}</p>
+                </Reveal>
+                <SplitText text={m.title} className="heading -mt-6 text-5xl text-ink sm:text-6xl" />
+                <Reveal delay={0.15}>
+                  <p className="mt-6 text-lg leading-relaxed text-ink-muted">{m.text}</p>
+                  {m.link ? (
+                    <NavLink to={m.link} className="btn btn-primary mt-8">
+                      {m.cta} <FontAwesomeIcon icon={faArrowRight} />
+                    </NavLink>
+                  ) : (
+                    <NavLink
+                      to="/contact-us"
+                      className="group mt-8 inline-flex items-center gap-3 font-bold text-crimson"
+                    >
+                      <span className="relative">
+                        Join this ministry
+                        <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-crimson transition-transform duration-500 group-hover:scale-x-100" />
+                      </span>
+                      <FontAwesomeIcon icon={faArrowRight} className="transition-transform group-hover:translate-x-1" />
+                    </NavLink>
+                  )}
+                </Reveal>
+              </div>
+            </article>
+          );
+        })}
       </div>
+    </section>
 
-</section>
-    
-    </div>
-  );
-};
+    {/* retreat call-out */}
+    <section className="container-x pb-28">
+      <Reveal>
+        <NavLink to="/retreat" className="group relative block h-[420px] overflow-hidden rounded-[2rem] bg-ink">
+          <img
+            src={retreat}
+            alt="Church workers retreat"
+            loading="lazy"
+            className="h-full w-full object-cover opacity-60 transition duration-[1.4s] ease-out group-hover:scale-105 group-hover:opacity-75"
+          />
+          <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-ink/90 to-transparent p-8 sm:p-14">
+            <p className="eyebrow !text-gold">For our workers</p>
+            <h2 className="heading mt-4 text-5xl text-cream sm:text-6xl">Church Workers Retreat</h2>
+            <span className="btn btn-light mt-8">
+              See the retreat <FontAwesomeIcon icon={faArrowRight} />
+            </span>
+          </div>
+        </NavLink>
+      </Reveal>
+    </section>
+  </div>
+);
 
 export default Ministry;

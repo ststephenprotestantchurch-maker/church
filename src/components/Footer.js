@@ -1,112 +1,120 @@
-import React, { useEffect, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFacebook, faTwitter, faInstagram } from '@fortawesome/free-brands-svg-icons';
-import { Message, Phone } from '@mui/icons-material';
+import React from 'react';
 import { NavLink } from 'react-router-dom';
-import logo from '../assets/img/WhatsApp_Image_2024-10-20_at_09.03.19_6578ea68-removebg-preview (1).png';
-import nafrc from '../assets/img/nafrc-removebg-preview.png';
+import { motion } from 'framer-motion';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFacebookF, faInstagram, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { faEnvelope, faLocationDot, faPhone, faArrowUp } from '@fortawesome/free-solid-svg-icons';
+import crest from '../assets/img/WhatsApp_Image_2024-10-20_at_09.03.19_6578ea68-removebg-preview (1).png';
+import { navLinks } from './Navbar';
+import { Magnetic, Reveal } from './motion';
 
-const Footer = () => {
-  const [currentLogo, setCurrentLogo] = useState(logo);
+const socials = [
+  { icon: faFacebookF, href: 'https://web.facebook.com/profile.php?id=61550690203513', label: 'Facebook' },
+  { icon: faInstagram, href: '#', label: 'Instagram' },
+  { icon: faXTwitter, href: '#', label: 'X (Twitter)' },
+];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentLogo((prevLogo) => (prevLogo === logo ? nafrc : logo));
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+const Footer = () => (
+  <footer className="grain relative overflow-hidden bg-ink text-cream">
+    {/* glowing cross watermark */}
+    <svg
+      className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] text-white/[0.03]"
+      viewBox="0 0 100 100"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <rect x="42" y="5" width="16" height="90" rx="2" />
+      <rect x="18" y="28" width="64" height="16" rx="2" />
+    </svg>
 
-  return (
-    <footer className="w-full bg-white text-white font-Fira">
-      <div className="container mx-auto px-4 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 ">
-          {/* Left Section */}
-          <div className="space-y-3">
-            <img
-              src={currentLogo}
-              alt="St. Stephen's Logo"
-              className="h-10 md:h-14 transition-all duration-500 ease-in-out transform scale-110 opacity-100"
-            />
-            <p className="text-sm text-gray-400 leading-5">
-              St. Stephen's Protestant Church of God
-            </p>
-            <div className="flex space-x-3">
-              <a
-                href="https://web.facebook.com/profile.php?id=61550690203513"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FontAwesomeIcon
-                  icon={faFacebook}
-                  className="text-lg text-[#ec3237] hover:text-[#c12127] cursor-pointer h-5 w-5"
-                />
-              </a>
-              <a href="#" aria-label="Instagram">
-                <FontAwesomeIcon
-                  icon={faInstagram}
-                  className="text-lg text-[#ec3237] hover:text-[#c12127] cursor-pointer h-5 w-5"
-                />
-              </a>
-              <a href="#" aria-label="Twitter">
-                <FontAwesomeIcon
-                  icon={faTwitter}
-                  className="text-lg text-[#ec3237] hover:text-[#c12127] cursor-pointer h-5 w-5"
-                />
-              </a>
+    <div className="container-x relative z-10 pb-10 pt-24">
+      <Reveal>
+        <h2 className="heading max-w-4xl text-5xl text-cream sm:text-7xl">
+          Come as you are. <em className="text-gold">You belong here.</em>
+        </h2>
+      </Reveal>
+
+      <div className="mt-16 grid gap-12 border-t border-white/10 pt-12 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <div className="flex items-center gap-3">
+            <img src={crest} alt="" className="h-14 w-14 object-contain" />
+            <div>
+              <p className="font-display text-2xl font-bold">St. Stephen's</p>
+              <p className="text-xs uppercase tracking-[0.25em] text-cream/50">Protestant Church</p>
             </div>
           </div>
-
-          {/* Middle Section */}
-          <div>
-            <h2 className="font-semibold text-base mb-3 text-black">Church</h2>
-            <ul className="space-y-1.5">
-              <li>
-                <NavLink to="/" className="text-gray-400 hover:text-[#ec3237]">
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/about-us" className="text-gray-400 hover:text-[#ec3237]">
-                  About Us
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/contact-us" className="text-gray-400 hover:text-[#ec3237]">
-                  Contact Us
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/services" className="text-gray-400 hover:text-[#ec3237]">
-                  Services
-                </NavLink>
-              </li>
-            </ul>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/60">
+            NAF Chaplaincy (Protestant). Serving the Nigerian Air Force community through pastoral care, sound Biblical
+            teaching and fellowship.
+          </p>
+          <div className="mt-6 flex gap-3">
+            {socials.map((s) => (
+              <Magnetic key={s.label}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-white/20 transition-colors hover:bg-crimson hover:ring-crimson"
+                >
+                  <FontAwesomeIcon icon={s.icon} />
+                </a>
+              </Magnetic>
+            ))}
           </div>
+        </div>
 
-          {/* Right Section */}
-          <div>
-            <h2 className="font-semibold text-base mb-3 text-black">Headquarters</h2>
-            <p className="text-gray-400 text-sm mb-2 leading-5">
-              Nigerian Armed Forces Resettlement Centre (NAFRC), Oshodi
-            </p>
-            <div className="flex items-center space-x-2 text-gray-400">
-              <Message className="text-[#ec3237]" fontSize="small" />
-              <p className="text-sm">st.stephenprotestantchurch@gmail.com</p>
-            </div>
-            <div className="flex items-center space-x-2 text-gray-400 mt-1.5">
-              <Phone className="text-[#ec3237]" fontSize="small" />
-              <p className="text-sm">+234 901 628 2357</p>
-            </div>
-          </div>
+        <div>
+          <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-gold">Explore</h3>
+          <ul className="space-y-3">
+            {[...navLinks, { to: '/boys', label: 'Boys Brigade' }, { to: '/retreat', label: 'Workers Retreat' }].map(
+              (link) => (
+                <li key={link.to}>
+                  <NavLink to={link.to} className="group inline-flex items-center gap-2 text-sm text-cream/70 hover:text-white">
+                    <span className="h-px w-0 bg-crimson transition-all duration-300 group-hover:w-4" />
+                    {link.label}
+                  </NavLink>
+                </li>
+              )
+            )}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-gold">Visit</h3>
+          <ul className="space-y-4 text-sm text-cream/70">
+            <li className="flex gap-3">
+              <FontAwesomeIcon icon={faLocationDot} className="mt-1 text-crimson" />
+              Nigerian Armed Forces Resettlement Centre (NAFRC), Oshodi, Lagos
+            </li>
+            <li className="flex gap-3">
+              <FontAwesomeIcon icon={faEnvelope} className="mt-1 text-crimson" />
+              <a href="mailto:st.stephenprotestantchurch@gmail.com" className="break-all hover:text-white">
+                st.stephenprotestantchurch@gmail.com
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <FontAwesomeIcon icon={faPhone} className="mt-1 text-crimson" />
+              <a href="tel:+2349016282357" className="hover:text-white">
+                +234 901 628 2357
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 
-      {/* Footer Bottom */}
-      <div className="bg-black text-gray-500 text-center text-xs py-4">
-        &copy; {new Date().getFullYear()} St. Stephen's Protestant Church. All Rights Reserved.
+      <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-cream/40 sm:flex-row">
+        <p>&copy; {new Date().getFullYear()} St. Stephen's Protestant Church. All rights reserved.</p>
+        <motion.button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          whileHover={{ y: -4 }}
+          className="flex items-center gap-2 uppercase tracking-[0.2em] hover:text-white"
+        >
+          Back to top <FontAwesomeIcon icon={faArrowUp} />
+        </motion.button>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

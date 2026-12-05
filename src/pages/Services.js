@@ -1,451 +1,229 @@
-import React, { useState } from 'react';
-import image1 from '../assets/img/churh3.jpg';
-import church1 from '../assets/img/chuch1.jpg';
-import church2 from '../assets/img/church2.jpg';
-import { motion } from 'framer-motion';
-import childrens from '../assets/img/childrens.jpg'
-//import Rating from '@mui/material/Rating';
-//import StarIcon from '@mui/icons-material/Star';
-//import Box from '@mui/material/Box';
-//import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-//import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
-//import { ChatRounded } from '@mui/icons-material';
-import { Carousel } from 'react-responsive-carousel';
-import 'react-responsive-carousel/lib/styles/carousel.min.css';
-import './Services.css'
-import PeopleIcon from "@mui/icons-material/People";
-import { blue } from '@mui/material/colors';
-import { Button, Paper } from '@mui/material';
-import { People } from '@mui/icons-material';
+import React, { useEffect, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { NavLink } from 'react-router-dom';
-import baptism from '../assets/img/baptistsm.jpg'
-import youth from '../assets/img/ester.jpg'
-import church3 from '../assets/img/churchp.jpg'
-import church4 from '../assets/img/churchpics.jpg'
-import { Helmet } from 'react-helmet-async'
+import { AnimatePresence, motion } from 'framer-motion';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight, faHandsPraying } from '@fortawesome/free-solid-svg-icons';
+import heroImg from '../assets/img/churchpics.jpg';
+import children from '../assets/img/childrens.jpg';
+import churchFront from '../assets/img/chuch1.jpg';
+import church2 from '../assets/img/church2.jpg';
+import youthConf from '../assets/img/ester.jpg';
+import inspection from '../assets/img/churchp.jpg';
+import vigil from '../assets/img/churchoil.jpg';
+import baptism from '../assets/img/baptistsm.jpg';
+import retreat from '../assets/img/retreat2.jpg';
+import boys from '../assets/img/boysgibrade4.jpg';
+import PageHero from '../components/PageHero';
+import { Reveal, SplitText, Stagger, StaggerItem, TiltCard, ease } from '../components/motion';
+
+const rotating = [
+  { image: children, alt: 'Children at worship' },
+  { image: churchFront, alt: 'The church building' },
+  { image: church2, alt: 'Church service' },
+];
+
+const events = [
+  {
+    title: 'Christmas Service',
+    date: 'December 25',
+    end: () => new Date(new Date().getFullYear(), 11, 25, 23, 59),
+    image: churchFront,
+    alt: 'Christmas Service',
+  },
+  {
+    title: 'DC-P National Youth Fellowship Conference',
+    date: 'Aug 14 – 18, 2025',
+    end: () => new Date(2025, 7, 18, 23, 59),
+    image: youthConf,
+    alt: 'DC-P National Youth Fellowship Conference',
+  },
+  {
+    title: 'DC-P Inspection of Churches under ATC',
+    date: 'Aug 21 – 25, 2025',
+    end: () => new Date(2025, 7, 25, 23, 59),
+    image: inspection,
+    alt: 'DC-P Inspection of Churches under ATC',
+  },
+  {
+    title: 'Church Night Vigil',
+    date: 'Aug 29, 2025',
+    end: () => new Date(2025, 7, 29, 23, 59),
+    image: vigil,
+    alt: 'Church Night Vigil',
+  },
+];
+
+const highlights = [
+  { title: 'Baptism', image: baptism, to: '/contact-us' },
+  { title: 'Workers Retreat', image: retreat, to: '/retreat' },
+  { title: 'Boys Brigade', image: boys, to: '/boys' },
+];
+
+function RotatingImages() {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => (i + 1) % rotating.length), 3500);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] rounded-br-[8rem] bg-ink">
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={index}
+          src={rotating[index].image}
+          alt={rotating[index].alt}
+          className="absolute inset-0 h-full w-full object-cover"
+          initial={{ opacity: 0, scale: 1.15 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.4, ease }}
+        />
+      </AnimatePresence>
+      <div className="absolute bottom-6 left-6 flex gap-2">
+        {rotating.map((r, i) => (
+          <button
+            key={r.alt}
+            onClick={() => setIndex(i)}
+            aria-label={`Show image ${i + 1}`}
+            className={`h-1.5 rounded-full transition-all duration-500 ${i === index ? 'w-10 bg-white' : 'w-4 bg-white/50'}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const Services = () => {
-  const [activeText, setActiveText] = useState(null);
-
- // eslint-disable-next-line no-lone-blocks
- { /*const services = [
-    {
-      id: 1,
-      img: cc,
-      title: 'Connectivity and Communication',
-      description: `Stay connected and communicate seamlessly with our innovative Connectivity and Communication solutions. Software Defined Network Infrastructure, Wireless and Mobility options, Network Performance Optimization, and Unified Communication with Voice and Video.`,
-    },
-    {
-      id: 2,
-      img: modern,
-      title: 'Modern IT Infrastructure',
-      description: `Modern IT Infrastructure ensures your business growth with Software Defined Infrastructure (SDI), virtualization, cloud solutions, and modular data centers.`,
-    },
-    {
-      id: 3,
-      img: cyber,
-      title: 'Cyber Security',
-      description: `Robust digital security strategies for threat analysis, including Network Security, Infrastructure Security, Application Security, and User Security.`,
-    },
-  ];*/}
-
-  const newImages = [
-    { id: 1, image: childrens , alt:'children'},
-    { id: 2, image: church1 , alt:'church'},
-    { id: 3, image: church2, alt:'church service' }
-  ];
-  
-
-  const events= [
-    { id:1,title: "DC-P National Youth Fellowship Conference", image: youth , alt:'DC-P National Youth Fellowship Conference',  description:'Aug 14 – 18 2025', link:null, times:''},
-    {id:2, title: "DC-P Inspection of Churches under ATC", image: church3 ,alt:'DC-P Inspection of Churches under ATC', description:'Aug 21 – 25 2025',link:null,times:''},
-    {id:3, title: "Church Night Vigil", image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3QBTalK_4ThiCAIxkLW1SRnnERl3sVyDhnw&s', alt:'Church Night Vigil', description:'Aug 29 2025',link:null ,times:''},
-  ];
-  
-  //const handleTextToggle = (id) => {
-   // setActiveText(activeText === id ? null : id);
-  //}
+  const now = new Date();
+  const withStatus = events.map((e) => ({ ...e, past: e.end() < now }));
 
   return (
-    <div className="w-full  font-Fira">
-      {/* SEO Meta Tags */}
-  <Helmet>
-        <title>Church Support | Special Events | Online Services</title>
+    <div>
+      <Helmet>
+        <title>Events & Services | St. Stephen's Protestant Church</title>
         <meta
           name="description"
-          content="Explore St. Stephen's Church services, upcoming events, and community support programs. Join us online or at our location."
+          content="Explore St. Stephen's Church services, upcoming events, and community support programmes. Join us online or in person."
         />
-        <meta
-          name="keywords"
-          content="St Stephen's Church, Church Support, Special Events, Online Services, Community Fellowship, Nigeria Church Events"
-        />
-        <meta property="og:title" content="Church Support | Special Events | Online Services" />
-        <meta property="og:description" content="Learn about our special events, online services, and ways to get involved with St. Stephen's Church." />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={church4} />
-        <meta property="og:url" content="https://st-stephensprotestantchurch.vercel.app/services" />
         <link rel="canonical" href="https://st-stephensprotestantchurch.vercel.app/services" />
-
-        {/* ✅ Schema.org Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Church",
-            "name": "St. Stephen's Protestant Church",
-            "url": "https://st-stephensprotestantchurch.vercel.app/services",
-            "logo": "https://st-stephensprotestantchurch.vercel.app/logo.png",
-            "description": "Providing church support, special events, and online services for the community.",
-            "event": events.map(event => ({
-              "@type": "Event",
-              "name": event.title,
-              "startDate": event.description,
-              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-              "eventStatus": "https://schema.org/EventScheduled",
-              "location": {
-                "@type": "Place",
-                "name": "St. Stephen's Church",
-                "address": "Nigerian Armed Forces Resettlement Center, Oshodi"
-              },
-              "image": event.image
-            }))
-          })}
-        </script>
       </Helmet>
 
+      <PageHero
+        image={heroImg}
+        eyebrow="Gather with us"
+        title="Special events & services."
+        crumb="Events"
+        subtitle="Moments of worship, fellowship and renewal throughout the church year."
+      />
 
-   {/* Hero Section */}
-<section className="relative w-full h-[300px] md:h-[400px]">
-  {/* Background Image */}
-  <img
-    src={church4}
-    alt="Hero section - Church Services"
-    className="w-full h-full object-cover"
-  />
-
-  {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-black/20"></div>
-
-  {/* Text */}
-  <p className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 
-     text-center font-bold text-2xl md:text-4xl text-white z-10">
-    Special Events
-  </p>
-</section>
-
-
-
-      {/* Services Section */}
-      {/*<section className="px-4 py-8">
-        <h1 className="text-center text-3xl font-bold mb-8 text-gray-800">
-          Our IT Services
-        </h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <Paper
-              key={service.id}
-              className="relative overflow-hidden group cursor-pointer"
-              onClick={() => handleTextToggle(service.id)}
-              component="article"
-            >
-              <img
-                src={service.img}
-                alt={`${service.title} - IT Service`}
-                className="w-full h-64 object-cover"
-              />
-              <div
-                className={`absolute inset-0 bg-black bg-opacity-70 text-white flex flex-col justify-center items-center transition-opacity duration-300 ease-in-out ${
-                  activeText === service.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                }`}
-              >
-                <h2 className="text-lg font-bold mb-2">{service.title}</h2>
-                {activeText === service.id && (
-                  <p className="text-sm text-center px-4">{service.description}</p>
-                )}
-              </div>
-            </Paper>
-          ))}
-        </div>
-      </section>*/}
-
-      {/* Structured Data (Schema.org) */}
-      {/*<script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "name": "IT Services",
-          "serviceType": "Modern IT Infrastructure, Cyber Security, Connectivity and Communication",
-          "provider": {
-            "@type": "Organization",
-            "name": "Manifold Computers",
-          },
-          "areaServed": "Global",
-          "description": "We offer IT solutions, including Modern IT Infrastructure, Connectivity, and Cyber Security services.",
-        })}
-      </script>*/}
-
-      <section className="my-12 px-6">
-      <motion.div
-        className="flex flex-col lg:flex-row gap-6 items-center"
-        transition={{ type: "spring", stiffness: 300 }}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        {/* Carousel Section */}
-        <motion.div className="w-full lg:w-2/3">
-          <Carousel
-            infiniteLoop
-            autoPlay
-            showArrows={true}
-            showThumbs={false}
-            showStatus={false}
-            dynamicHeight={false}
-            interval={3000}
-            className="rounded-lg shadow-lg overflow-hidden rounded-br-[200px]"
-          >
-            {newImages.map(({ id, image, alt }) => (
-              <div key={id} className="w-full h-96">
-                <img
-                  src={image}
-                  alt={alt}
-                  className="object-cover w-full h-full "
-                />
-              </div>
-            ))}
-          </Carousel>
-        </motion.div>
-
-        {/* Placeholder for Additional Content */}
-        <motion.div
-      className="w-full lg:w-1/3 flex flex-col items-center lg:items-start text-center lg:text-left"
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: 0.3 }}
-    >
-      <Paper elevation={3} className="p-6 rounded-lg shadow-md bg-white">
-        <div className="flex flex-col items-center lg:items-start space-y-6">
-          {/* Icon Wrapper */}
-          <div className="flex items-center justify-center w-16 h-16 rounded-full border bg-gray-100">
-            <PeopleIcon className="text-primary" fontSize="large" />
+      {/* help */}
+      <section className="py-28 sm:py-36">
+        <div className="container-x grid items-center gap-14 lg:grid-cols-[1.4fr_1fr]">
+          <Reveal from="right">
+            <RotatingImages />
+          </Reveal>
+          <div>
+            <Reveal>
+              <span className="flex h-16 w-16 animate-float items-center justify-center rounded-2xl bg-crimson text-2xl text-white shadow-lg shadow-crimson/30">
+                <FontAwesomeIcon icon={faHandsPraying} />
+              </span>
+            </Reveal>
+            <SplitText text="We're here to help." className="heading mt-8 text-5xl text-ink sm:text-6xl" />
+            <Reveal delay={0.15}>
+              <p className="mt-6 text-lg leading-relaxed text-ink-muted">
+                Need prayer, counsel or support? Our chaplains and ministry teams are here with guidance and care.
+                Reach out to us anytime.
+              </p>
+              <NavLink to="/contact-us" className="btn btn-primary mt-8">
+                Contact us <FontAwesomeIcon icon={faArrowRight} />
+              </NavLink>
+            </Reveal>
           </div>
-
-          {/* Text Content */}
-          <h3 className="text-lg font-semibold">We're Here to Help</h3>
-          <p className="text-gray-600">
-            Need assistance? We're here to help with support, guidance, and
-            resources. Reach out to us anytime.
-          </p>
-
-          {/* Call to Action */}
-          <NavLink to='/contact-us'>
-          <Button variant="contained" color="primary" sx={{backgroundColor:'#ec3237'}} aria-label="Contact us">
-            Contact Us
-          </Button>
-          </NavLink>
-          
         </div>
-      </Paper>
-    </motion.div>
+      </section>
 
-   
-      </motion.div>
-    </section>
+      {/* events list */}
+      <section className="grain relative overflow-hidden bg-ink py-28 text-cream sm:py-36">
+        <div className="container-x relative z-10">
+          <Reveal>
+            <p className="eyebrow !text-gold">Calendar</p>
+          </Reveal>
+          <SplitText text="Events at St. Stephen's." className="heading mt-5 text-5xl sm:text-7xl" />
 
-    <section
-  className="px-6 py-16 bg-[#ec3237] text-white text-center"
-  aria-labelledby="events-heading"
-  style={{
-    background: `
-      linear-gradient(25deg, #ec3237 25%, #d42a2f 15%, #d42a2f 75%, #ec3237 65%, #ec3237),
-      linear-gradient(-25deg, #ec3237 25%, #d42a2f 15%, #d42a2f 75%, #ec3237 65%, #ec3237)
-    `,
-    backgroundSize: '40px 40px', // Adjust diamond size here
-    backgroundColor: '#ec3237', // Fallback background color
-  }}
->
-  {/* Header Section */}
-  <div className="max-w-3xl mx-auto">
-    <p className="text-sm md:text-base uppercase tracking-wide font-semibold">
-      Special event
-    </p>
-    <h1
-      id="events-heading"
-      className="text-3xl md:text-5xl font-bold leading-snug my-6 text-black"
-    >
-      Upcoming {''} <span className=' text-white'>events</span>
-    </h1>
-  </div>
-
-  {/* Events Grid */}
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-16">
-  {events.map((event, id) => (
-    <motion.div
-      key={id}
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6, delay: id * 0.2, ease: "easeOut" }}
-    >
-      <div
-        className="group relative cursor-pointer"
-        onMouseEnter={() => setActiveText(event.id)}
-        onMouseLeave={() => setActiveText(null)}
-        onFocus={() => setActiveText(event.id)}
-        onBlur={() => setActiveText(null)}
-        tabIndex={0}
-        role="button"
-        aria-label={`View details about ${event.title}`}
-      >
-        {event ? (
-          <NavLink to={event.link}>
-            <Paper
-              className="relative rounded-br-[200px] overflow-hidden shadow-lg"
-              sx={{
-                backgroundColor: "#fff",
-                height: "auto",
-                minHeight: "300px",
-                boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.15)",
-              }}
-            >
-              {/* Image */}
-              <img
-                src={event.image}
-                alt={event.alt}
-                className="absolute inset-0 w-full h-full rounded-br-[200px] object-cover"
-              />
-
-             
-            </Paper>
-             {/* Text Overlay */}
-             <motion.div
-                className=" bottom-0 left-0 right-0 brightness-70 text-white flex flex-col justify-center items-center transition-opacity duration-300"
+          <div className="mt-16 border-t border-white/10">
+            {withStatus.map((e, i) => (
+              <motion.article
+                key={e.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.8, delay: i * 0.08, ease }}
+                className="group relative grid items-center gap-6 border-b border-white/10 py-8 sm:grid-cols-[120px_1fr_auto] sm:gap-10"
               >
-                <h3 className="text-lg font-bold mb-2">{event.title}</h3>
-                <p className="text-sm text-center px-4">{event.description}</p>
-                <p className="text-sm text-center px-4">{event.times}</p>
-              </motion.div>
-          </NavLink>
-        ) : (
-          <Paper
-            className="relative rounded-br-[200px] overflow-hidden shadow-lg"
-            sx={{
-              backgroundColor: "#fff",
-              height: "auto",
-              minHeight: "300px",
-              boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.15)",
-            }}
-          >
-            {/* Image */}
-            <img
-              src={event.image}
-              alt={event.alt}
-              className="w-full h-full rounded-br-[200px] object-cover"
-            />
-
-            {/* Text Overlay */}
-            <motion.div
-              className="absolute inset-0 bg-black bg-opacity-70 text-white flex flex-col justify-center items-center"
-            >
-              <h3 className="text-lg font-bold mb-8">{event.title}</h3>
-              <p className="text-sm text-center px-4">{event.description}</p>
-              <p className="text-sm text-center px-4">{event.times}</p>
-            </motion.div>
-          </Paper>
-        )}
-      </div>
-    </motion.div>
-  ))}
-</div>
- {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  mt-16">
-    {events.map((event, id) => (
-      <motion.div
-        key={id}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: id * 0.2, ease: "easeOut" }}
-      >
-        <div
-          className="group relative cursor-pointer"
-          onMouseEnter={() => setActiveText(event.id)}
-          onMouseLeave={() => setActiveText(null)}
-          onFocus={() => setActiveText(event.id)}
-          onBlur={() => setActiveText(null)}
-          tabIndex={0}
-          role="button"
-          aria-label={`View details about ${event.title}`}
-        >
-        {event ? (
-          <NavLink to={event.link}>
-          <Paper
-            className="relative rounded-br-[200px] overflow-hidden shadow-lg"
-            sx={{
-              backgroundColor: "#fff",
-              height: "auto",
-              minHeight: "300px",
-              boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.15)",
-            }}
-          >
-       
-            <img
-              src={event.image}
-              alt={event.alt}
-              className="absolute inset-0 w-full h-full rounded-br-[200px] object-cover"
-            />
-
-          <motion.div
-              className={` bg-black bg-opacity-70 text-white flex flex-col justify-center items-center transition-opacity duration-300 `}
-            >
-              <h3 className="text-lg font-bold mb-2">{event.title}</h3>
-            
-                <p className="text-sm text-center px-4">{event.description}</p>
-            
-            </motion.div>
-
-          <motion.div
-              className={`absolute inset-0 bg-black bg-opacity-70 text-white flex flex-col justify-center items-center transition-opacity duration-300 ${
-                activeText === event.id
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-100"
-              }`}
-            >
-              <h3 className="text-lg font-bold mb-2">{event.title}</h3>
-              {activeText === event.id && (
-                <p className="text-sm text-center px-4">{event.description}</p>
-              )}
-            </motion.div>
-          </Paper>
-          </NavLink>
-        ):(
-         <Paper
-            className="relative rounded-br-[200px] overflow-hidden shadow-lg"
-            sx={{
-              backgroundColor: "#fff",
-              height: "auto",
-              minHeight: "300px",
-              boxShadow: "0px 6px 12px rgba(0, 0, 0, 0.15)",
-            }}
-          >
-       
-            <img
-              src={event.image}
-              alt={event.alt}
-              className="w-full h-full rounded-br-[200px] object-cover"
-            />
-
-            <motion.div
-              className=" bg-black bg-opacity-70 text-black flex flex-col justify-center items-center "
-            >
-              <h3 className="text-lg font-bold mb-8">{event.title}</h3>
-             
-                <p className="text-sm text-center px-4">{event.description}</p>
-         
-            </motion.div>
-          </Paper>
-        )}
-         
+                {/* hover fill */}
+                <span className="absolute inset-0 origin-bottom scale-y-0 bg-crimson transition-transform duration-500 ease-out group-hover:scale-y-100" />
+                <div className="relative h-28 w-full overflow-hidden rounded-xl sm:h-24 sm:w-[120px]">
+                  <img
+                    src={e.image}
+                    alt={e.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                </div>
+                <div className="relative sm:px-0">
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold transition-colors group-hover:text-white/80">
+                    {e.date}
+                  </p>
+                  <h3 className="heading mt-2 text-3xl sm:text-4xl">{e.title}</h3>
+                </div>
+                <span
+                  className={`relative w-fit rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest ${
+                    e.past ? 'bg-white/10 text-cream/60' : 'bg-gold text-ink'
+                  }`}
+                >
+                  {e.past ? 'Past' : 'Upcoming'}
+                </span>
+              </motion.article>
+            ))}
+          </div>
         </div>
-      </motion.div>
-    ))}
-  </div>*/}
-</section>
+      </section>
 
+      {/* highlights */}
+      <section className="py-28 sm:py-36">
+        <div className="container-x">
+          <div className="text-center">
+            <Reveal>
+              <p className="eyebrow">Moments</p>
+            </Reveal>
+            <SplitText text="Life in our church family." className="heading mt-5 text-5xl text-ink sm:text-6xl" />
+          </div>
+          <Stagger className="mt-16 grid gap-6 md:grid-cols-3">
+            {highlights.map((h) => (
+              <StaggerItem key={h.title}>
+                <TiltCard>
+                  <NavLink to={h.to} className="group relative block aspect-[3/4] overflow-hidden rounded-[2rem]">
+                    <img
+                      src={h.image}
+                      alt={h.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-7 text-cream">
+                      <h3 className="heading text-3xl">{h.title}</h3>
+                      <span className="flex h-11 w-11 -rotate-45 items-center justify-center rounded-full bg-white text-ink transition-all duration-500 group-hover:rotate-0 group-hover:bg-crimson group-hover:text-white">
+                        <FontAwesomeIcon icon={faArrowRight} />
+                      </span>
+                    </div>
+                  </NavLink>
+                </TiltCard>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
     </div>
   );
 };
