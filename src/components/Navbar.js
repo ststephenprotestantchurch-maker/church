@@ -10,6 +10,7 @@ export const navLinks = [
   { to: '/about-us', label: 'About' },
   { to: '/ministry', label: 'Ministries' },
   { to: '/services', label: 'Events' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact-us', label: 'Contact' },
 ];
 

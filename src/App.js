@@ -10,10 +10,21 @@ import About from './pages/About';
 import Ministry from './pages/Ministry';
 import Boys from './pages/Boys';
 import Retreats from './pages/Retreat';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
+import Admin from './pages/Admin';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Loader from './components/Loader';
 import { PageTransition, ScrollProgress } from './components/motion';
+import { EVENTS_QUERY, NEXT_EVENT_QUERY, POSTS_QUERY, POST_QUERY, prefetch } from './lib/sanity';
+
+// Start loading CMS content immediately, while the intro screen plays.
+prefetch(NEXT_EVENT_QUERY);
+prefetch(EVENTS_QUERY);
+prefetch(POSTS_QUERY);
+const postMatch = window.location.pathname.match(/^\/blog\/([^/]+)/);
+if (postMatch) prefetch(POST_QUERY, { slug: decodeURIComponent(postMatch[1]) });
 
 const pages = [
   { path: '/', element: <Home /> },
@@ -23,6 +34,8 @@ const pages = [
   { path: '/ministry', element: <Ministry /> },
   { path: '/boys', element: <Boys /> },
   { path: '/retreat', element: <Retreats /> },
+  { path: '/blog', element: <Blog /> },
+  { path: '/blog/:slug', element: <BlogPost /> },
 ];
 
 // Show the snow only during the Christmas season (December).
@@ -37,6 +50,7 @@ function AnimatedRoutes() {
         {pages.map(({ path, element }) => (
           <Route key={path} path={path} element={<PageTransition>{element}</PageTransition>} />
         ))}
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </AnimatePresence>
   );

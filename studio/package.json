@@ -1,0 +1,21 @@
+{
+  "name": "st-stephens-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Admin dashboard (Sanity Studio) for St. Stephen's Protestant Church",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/icons": "^3.7.4",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^5.31.2",
+    "styled-components": "^6.1.15"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

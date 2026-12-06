@@ -8,50 +8,18 @@ import heroImg from '../assets/img/churchpics.jpg';
 import children from '../assets/img/childrens.jpg';
 import churchFront from '../assets/img/chuch1.jpg';
 import church2 from '../assets/img/church2.jpg';
-import youthConf from '../assets/img/ester.jpg';
-import inspection from '../assets/img/churchp.jpg';
-import vigil from '../assets/img/churchoil.jpg';
 import baptism from '../assets/img/baptistsm.jpg';
 import retreat from '../assets/img/retreat2.jpg';
 import boys from '../assets/img/boysgibrade4.jpg';
 import PageHero from '../components/PageHero';
+import { EVENTS_QUERY, formatEventDate, formatTime, imageUrl, isPast, useSanity } from '../lib/sanity';
+import { fallbackEvents } from '../lib/fallbackContent';
 import { Reveal, SplitText, Stagger, StaggerItem, TiltCard, ease } from '../components/motion';
 
 const rotating = [
   { image: children, alt: 'Children at worship' },
   { image: churchFront, alt: 'The church building' },
   { image: church2, alt: 'Church service' },
-];
-
-const events = [
-  {
-    title: 'Christmas Service',
-    date: 'December 25',
-    end: () => new Date(new Date().getFullYear(), 11, 25, 23, 59),
-    image: churchFront,
-    alt: 'Christmas Service',
-  },
-  {
-    title: 'DC-P National Youth Fellowship Conference',
-    date: 'Aug 14 – 18, 2025',
-    end: () => new Date(2025, 7, 18, 23, 59),
-    image: youthConf,
-    alt: 'DC-P National Youth Fellowship Conference',
-  },
-  {
-    title: 'DC-P Inspection of Churches under ATC',
-    date: 'Aug 21 – 25, 2025',
-    end: () => new Date(2025, 7, 25, 23, 59),
-    image: inspection,
-    alt: 'DC-P Inspection of Churches under ATC',
-  },
-  {
-    title: 'Church Night Vigil',
-    date: 'Aug 29, 2025',
-    end: () => new Date(2025, 7, 29, 23, 59),
-    image: vigil,
-    alt: 'Church Night Vigil',
-  },
 ];
 
 const highlights = [
@@ -95,8 +63,13 @@ function RotatingImages() {
 }
 
 const Services = () => {
-  const now = new Date();
-  const withStatus = events.map((e) => ({ ...e, past: e.end() < now }));
+  const { data, loading } = useSanity(EVENTS_QUERY, {}, fallbackEvents);
+  const all = (data || []).map((e) => ({ ...e, past: isPast(e) }));
+  // upcoming first (soonest at top), then past (most recent at top)
+  const withStatus = [
+    ...all.filter((e) => !e.past).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    ...all.filter((e) => e.past).sort((a, b) => new Date(b.start) - new Date(a.start)),
+  ];
 
   return (
     <div>
@@ -152,30 +125,51 @@ const Services = () => {
           <SplitText text="Events at St. Stephen's." className="heading mt-5 text-5xl sm:text-7xl" />
 
           <div className="mt-16 border-t border-white/10">
+            {loading &&
+              [0, 1, 2].map((i) => (
+                <div key={i} className="grid animate-pulse items-center gap-6 border-b border-white/10 py-8 sm:grid-cols-[120px_1fr]">
+                  <div className="h-24 rounded-xl bg-white/10" />
+                  <div className="space-y-3">
+                    <div className="h-3 w-32 rounded bg-white/10" />
+                    <div className="h-7 w-2/3 rounded bg-white/10" />
+                  </div>
+                </div>
+              ))}
+            {!loading && withStatus.length === 0 && (
+              <p className="py-12 text-lg text-cream/60">No events yet. Check back soon.</p>
+            )}
             {withStatus.map((e, i) => (
               <motion.article
-                key={e.title}
+                key={e._id}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.8, delay: i * 0.08, ease }}
+                transition={{ duration: 0.8, delay: Math.min(i, 5) * 0.08, ease }}
                 className="group relative grid items-center gap-6 border-b border-white/10 py-8 sm:grid-cols-[120px_1fr_auto] sm:gap-10"
               >
                 {/* hover fill */}
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-crimson transition-transform duration-500 ease-out group-hover:scale-y-100" />
-                <div className="relative h-28 w-full overflow-hidden rounded-xl sm:h-24 sm:w-[120px]">
-                  <img
-                    src={e.image}
-                    alt={e.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+                <div className="relative h-28 w-full overflow-hidden rounded-xl bg-white/5 sm:h-24 sm:w-[120px]">
+                  {e.image && (
+                    <img
+                      src={imageUrl(e.image, 400)}
+                      alt={e.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  )}
                 </div>
                 <div className="relative sm:px-0">
                   <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold transition-colors group-hover:text-white/80">
-                    {e.date}
+                    {formatEventDate(e.start, e.end)}
+                    {!e.end && ` · ${formatTime(e.start)}`}
                   </p>
                   <h3 className="heading mt-2 text-3xl sm:text-4xl">{e.title}</h3>
+                  {e.description && (
+                    <p className="mt-2 max-w-2xl text-sm text-cream/60 transition-colors group-hover:text-white/85">
+                      {e.description}
+                    </p>
+                  )}
                 </div>
                 <span
                   className={`relative w-fit rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest ${

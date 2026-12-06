@@ -28,6 +28,8 @@ import ushers from '../assets/img/ushers.jpg';
 import boys from '../assets/img/boysgibrade.jpg';
 import clergy from '../assets/img/IMG_7459.JPG';
 import ScriptureMarquee from '../components/ScriptureMarquee';
+import { NEXT_EVENT_QUERY, formatEventDate, formatTime, imageUrl, useSanity } from '../lib/sanity';
+import { fallbackNextEvent } from '../lib/fallbackContent';
 import {
   CurtainImage,
   Magnetic,
@@ -460,64 +462,74 @@ function useCountdown(target) {
   };
 }
 
-function nextChristmas() {
-  const now = new Date();
-  const thisYear = new Date(now.getFullYear(), 11, 25, 8, 0, 0);
-  return now <= new Date(now.getFullYear(), 11, 25, 23, 59) ? thisYear : new Date(now.getFullYear() + 1, 11, 25, 8, 0, 0);
-}
-
 function UpcomingEvent() {
-  const [target] = useState(nextChristmas);
-  const t = useCountdown(target.getTime());
+  const { data: event, loading } = useSanity(NEXT_EVENT_QUERY, {}, fallbackNextEvent);
+  const t = useCountdown(event ? new Date(event.start).getTime() : 0);
+  if (loading || !event) return null; // no upcoming event: hide the section
+
   const units = [
     ['Days', t.days],
     ['Hours', t.hours],
     ['Mins', t.minutes],
     ['Secs', t.seconds],
   ];
+  const start = new Date(event.start);
+  const started = start <= new Date();
+
   return (
     <section className="relative overflow-hidden bg-cream-deep py-28 sm:py-36">
       <div className="container-x grid items-center gap-16 lg:grid-cols-2">
-        <CurtainImage src={churchFront} alt="St. Stephen's church" className="aspect-[5/4] rounded-[2rem]" />
+        <CurtainImage
+          src={imageUrl(event.image, 1400) || churchFront}
+          alt={event.title}
+          className="aspect-[5/4] rounded-[2rem]"
+        />
         <div>
           <Reveal>
-            <p className="eyebrow">Upcoming event</p>
+            <p className="eyebrow">{started ? 'Happening now' : 'Upcoming event'}</p>
           </Reveal>
-          <SplitText text="Christmas Service" className="heading mt-5 text-6xl text-ink sm:text-7xl" />
+          <SplitText key={event._id} text={event.title} className="heading mt-5 text-6xl text-ink sm:text-7xl" />
           <Reveal delay={0.15}>
             <div className="mt-8 space-y-3 text-ink-muted">
               <p className="flex items-center gap-3">
                 <FontAwesomeIcon icon={faCalendarDays} className="text-crimson" />
-                {target.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                {event.end
+                  ? formatEventDate(event.start, event.end)
+                  : `${start.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${formatTime(event.start)}`}
               </p>
               <p className="flex items-center gap-3">
                 <FontAwesomeIcon icon={faLocationDot} className="text-crimson" />
-                St. Stephen's Protestant Church, NAFRC Oshodi
+                {event.location || "St. Stephen's Protestant Church, NAFRC Oshodi"}
               </p>
             </div>
-            <p className="mt-6 font-display text-2xl italic text-ink">
-              Bring your family, friends, and burdens — God is ready to move!
-            </p>
+            {event.description && <p className="mt-6 font-display text-2xl italic text-ink">{event.description}</p>}
           </Reveal>
-          <Stagger className="mt-10 grid grid-cols-4 gap-3" gap={0.08}>
-            {units.map(([label, value]) => (
-              <StaggerItem key={label} className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-ink/5">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.p
-                    key={value}
-                    initial={{ y: -20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: 20, opacity: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="font-display text-4xl font-semibold text-crimson sm:text-5xl"
-                  >
-                    {String(value).padStart(2, '0')}
-                  </motion.p>
-                </AnimatePresence>
-                <p className="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink-muted">{label}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          {!started && (
+            <Stagger className="mt-10 grid grid-cols-4 gap-3" gap={0.08}>
+              {units.map(([label, value]) => (
+                <StaggerItem key={label} className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-ink/5">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.p
+                      key={value}
+                      initial={{ y: -20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 20, opacity: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className="font-display text-4xl font-semibold text-crimson sm:text-5xl"
+                    >
+                      {String(value).padStart(2, '0')}
+                    </motion.p>
+                  </AnimatePresence>
+                  <p className="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ink-muted">{label}</p>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          )}
+          <Reveal delay={0.2}>
+            <NavLink to="/services" className="btn btn-dark mt-10">
+              All events <FontAwesomeIcon icon={faArrowRight} />
+            </NavLink>
+          </Reveal>
         </div>
       </div>
     </section>
